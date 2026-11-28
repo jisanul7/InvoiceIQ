@@ -1,0 +1,11 @@
+Model,Split,Threshold,Precision,Recall,F1-Score,ROC-AUC,PR-AUC,Notes
+1. Majority Baseline,Val,0.5,0.0,0.0,0.0,0.5,0.1696,Majority class (0)
+2. Logistic Regression (Base),Val,0.5,0.0,0.0,0.0,0.5017,0.1701,"Scaled features, unweighted, thresh=0.50"
+3. Random Forest (Base),Val,0.5,0.0,0.0,0.0,0.5,0.1702,"100 trees, max_depth=14, unweighted"
+4. LightGBM (Base),Val,0.5,0.0,0.0,0.0,0.4994,0.1687,"300 trees, num_leaves=63, unweighted"
+5a. Logistic Regression (Balanced),Val,0.5,0.1711,0.3641,0.2328,0.5008,0.1698,"class_weight='balanced', thresh=0.50"
+5b. Random Forest (Balanced),Val,0.5,0.1711,0.3073,0.2198,0.5019,0.1699,class_weight='balanced_subsample'
+5c. LightGBM (Tuned + Imbalance),Val,0.5,0.0,0.0,0.0,0.5002,0.1695,"TimeSeriesSplit tuned: {'num_leaves': 63, 'learning_rate': 0.05, 'min_child_samples': 100, 'scale_pos_weight': 1.0}"
+5d. LightGBM (Tuned + Threshold),Val,0.107,0.1697,1.0,0.2901,0.5002,0.1695,Threshold tuned on Val PR curve (0.107)
+5d. LightGBM (Tuned + Threshold),Val,0.107,0.1697,1.0,0.2901,0.5002,0.1695,Threshold tuned on Val PR curve (0.107)
+6. FINAL LightGBM (Held-Out Test),Test,0.154,0.1712,0.9784,0.2914,0.5025,0.1718,"Isotonic calibrated, final hold-out test"
