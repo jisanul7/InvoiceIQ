@@ -1,0 +1,8 @@
+Model,MAE (Days),RMSE (Days),R-Squared,Mean Pred (Days),Notes
+1a. Baseline (Train Mean),23.6859,30.9749,-0.00315,15.32,Constant mean=15.32d
+1b. Baseline (Train Median),13.5833,33.7778,-0.19291,0.0,Constant median=0.00d
+2a. Ridge Regression (Raw),23.6505,30.9735,-0.00306,15.27,L2 alpha=10.0 on scaled features
+2b. Random Forest (Raw),23.6884,30.9752,-0.00317,15.32,"80 trees, max_depth=12"
+2c. LightGBM Regressor (Raw),23.6777,30.9986,-0.00469,15.31,"300 trees, num_leaves=63"
+3a. Ridge (Cap95 + Log1p),14.3396,33.3323,-0.16166,1.15,"Trained on log1p(clip(y, 0, 90))"
+3b. LightGBM (Cap95 + Log1p),14.3454,33.329,-0.16142,1.16,"Trained on log1p(clip(y, 0, 90))"
