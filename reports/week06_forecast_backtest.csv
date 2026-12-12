@@ -1,0 +1,4 @@
+Backtest_Horizon,Open_Receivables_Evaluated,Predicted_Collections,Actual_Collections,Forecast_Error (Actual - Pred),Absolute_Percentage_Error_%
+30 Days,34149,560191739.52,613152743.35,52961003.83,8.64
+60 Days,34149,1009689924.77,689791520.76,-319898404.01,46.38
+90 Days,34149,1069458502.27,689791520.76,-379666981.51,55.04
