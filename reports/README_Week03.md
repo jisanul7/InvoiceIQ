@@ -22,3 +22,22 @@
 - `reports/Week03_Feature_Catalogue.csv` & `reports/Week03_Feature_Catalogue.md`
 - `reports/Week03_Leakage_Check_Note.md`
 - `reports/README_Week03.md`
+# InvoiceIQ — Week 7: Explainable AI (SHAP) & FastAPI Service
+
+## 1. Overview
+Week 7 adds **SHAP explainability** to the calibrated LightGBM late-payment model and exposes all InvoiceIQ predictions, customer risk scores, 30/60/90-day cash-flow forecasts, and plain-language explanations through a production-ready **FastAPI** service with Pydantic validation and `pytest` coverage.
+
+- **SHAP Integration:** Unwrapped `CalibratedClassifierCV` / `FrozenEstimator` to pass the underlying LightGBM tree estimator directly to `shap.TreeExplainer`.
+- **Explainability Outputs:** Global bar plot, global beeswarm summary plot, local waterfall plot, local force plot, and plain-language business drivers for **Invoice `1045318` (Late Prob: `16.99%`)**.
+- **API Stack:** FastAPI (`1.0.0`, OAS 3.1), Pydantic schemas, Uvicorn, and `pytest` (`7 passed, 1 warning in 11.34s`).
+
+## 2. Setup & Execution (Windows PowerShell)
+```powershell
+# Install required packages directly into the project .venv
+.\.venv\Scripts\python.exe -m pip install shap fastapi uvicorn pydantic pytest httpx
+
+# Run the automated test suite
+.\.venv\Scripts\python.exe -m pytest tests/test_api.py -v
+
+# Start the FastAPI server
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --reload
